@@ -1,0 +1,22 @@
+# 编译产物
+**/build/
+**/bin/
+**/lib/
+*_server
+*_client
+
+# 数据库与运行时数据
+**/data/etcd/
+*.wal
+*.tmp
+*.log
+
+# 系统与 IDE
+.vscode/
+.DS_Store
+
+**/depends/
+**/*.so
+**/*.so.*
+**/middle/
+*.png
