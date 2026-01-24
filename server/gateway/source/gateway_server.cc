@@ -8,7 +8,7 @@ DEFINE_int32(log_level, 0, "发布模式下，用于指定日志输出等级");
 DEFINE_int32(http_listen_port, 9000, "HTTP服务器监听端口");
 DEFINE_int32(websocket_listen_port, 9001, "Websocket服务器监听端口");
 
-DEFINE_string(registry_host, "http://172.30.235.58:2379", "服务注册中心地址");
+DEFINE_string(registry_host, "http://192.168.1.7:2379", "服务注册中心地址");
 DEFINE_string(base_service, "/service", "服务监控根目录");
 DEFINE_string(file_service, "/service/file_service", "文件存储子服务名称");
 DEFINE_string(friend_service, "/service/friend_service", "好友管理子服务名称");
@@ -17,7 +17,7 @@ DEFINE_string(user_service, "/service/user_service", "用户管理子服务名�
 DEFINE_string(speech_service, "/service/speech_service", "语音识别子服务名称");
 DEFINE_string(transmite_service, "/service/transmite_service", "转发管理子服务名称");
 
-DEFINE_string(redis_host, "172.30.235.58", "Redis服务器访问地址");
+DEFINE_string(redis_host, "192.168.1.7", "Redis服务器访问地址");
 DEFINE_int32(redis_port, 6379, "Redis服务器访问端口");
 DEFINE_int32(redis_db, 0, "Redis默认库号");
 DEFINE_bool(redis_keep_alive, true, "Redis长连接保活选项");

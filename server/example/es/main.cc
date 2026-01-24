@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
     google::ParseCommandLineFlags(&argc, &argv, true);
     init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
 
-    std::vector<std::string> host_list = {"http://172.30.235.58:9200/"};
+    std::vector<std::string> host_list = {"http://192.168.1.7:9200/"};
     auto client = std::make_shared<elasticlient::Client>(host_list);
     std::cout << (uint64_t)client.get() << std::endl;
 

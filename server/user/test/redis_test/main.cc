@@ -8,7 +8,7 @@ DEFINE_string(log_file, "", "发布模式下，用于指定日志的输出文件
 DEFINE_int32(log_level, 0, "发布模式下，用于指定日志输出等级");
 
 
-DEFINE_string(ip, "172.30.235.58", "这是服务器的IP地址，格式：172.30.235.58");
+DEFINE_string(ip, "192.168.1.7", "这是服务器的IP地址，格式：192.168.1.7");
 DEFINE_int32(port, 6379, "这是服务器的端口, 格式: 8080");
 DEFINE_int32(db, 0, "库的编号：默认0号");
 DEFINE_bool(keep_alive, true, "是否进行长连接保活");

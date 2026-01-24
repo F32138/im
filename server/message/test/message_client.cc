@@ -14,7 +14,7 @@ DEFINE_bool(run_mode, false, "程序的运行模式，false-调试； true-发�
 DEFINE_string(log_file, "", "发布模式下，用于指定日志的输出文件");
 DEFINE_int32(log_level, 0, "发布模式下，用于指定日志输出等级");
 
-DEFINE_string(etcd_host, "http://172.30.235.58:2379", "服务注册中心地址");
+DEFINE_string(etcd_host, "http://192.168.1.7:2379", "服务注册中心地址");
 DEFINE_string(base_service, "/service", "服务监控根目录");
 DEFINE_string(message_service, "/service/message_service", "服务监控根目录");
 

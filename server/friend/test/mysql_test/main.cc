@@ -97,7 +97,7 @@ int main(int argc, char *argv[])
     google::ParseCommandLineFlags(&argc, &argv, true);
     my_im::init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
     
-    auto db = my_im::ODBFactory::create("root", "123456", "172.30.235.58", "my_im", "utf8", 0, 1);
+    auto db = my_im::ODBFactory::create("root", "123456", "192.168.1.7", "my_im", "utf8", 0, 1);
     my_im::RelationTable rtb(db);
     my_im::FriendApplyTable fatb(db);
     my_im::ChatSessionTable cstb(db);

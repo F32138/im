@@ -6,7 +6,7 @@ DEFINE_string(log_file, "", "发布模式下，用于指定日志的输出文件
 DEFINE_int32(log_level, 0, "发布模式下，用于指定日志输出等级");
 
 
-DEFINE_string(es_host, "http://172.30.235.58:9200/", "es服务器URL");
+DEFINE_string(es_host, "http://192.168.1.7:9200/", "es服务器URL");
 
 int main(int argc, char *argv[])
 {

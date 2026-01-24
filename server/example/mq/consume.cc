@@ -20,7 +20,7 @@ int main()
     //2. 实例化libEvHandler句柄 --- 将AMQP框架与事件监控关联起来
     AMQP::LibEvHandler handler(loop);
     //2.5. 实例化连接对象
-    AMQP::Address address("amqp://root:123456@172.30.235.58:5672/");
+    AMQP::Address address("amqp://root:123456@192.168.1.7:5672/");
     AMQP::TcpConnection connection(&handler, address);
     //3. 实例化信道对象
     AMQP::TcpChannel channel(&connection);

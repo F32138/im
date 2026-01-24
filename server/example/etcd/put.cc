@@ -5,7 +5,7 @@
 
 int main(int argc, char *argv[])
 {
-    std::string etcd_host = "http://172.30.235.58:2379";
+    std::string etcd_host = "http://192.168.1.7:2379";
     //实例化客户端对象
     etcd::Client client(etcd_host);
     //获取租约保活对象--伴随着创建一个指定有效时长的租约
@@ -13,12 +13,12 @@ int main(int argc, char *argv[])
     //获取租约ID
     auto lease_id = keep_alive->Lease();
     //向etcd新增数据
-    auto resp1 = client.put("/service/user", "172.30.235.58:8080", lease_id).get();
+    auto resp1 = client.put("/service/user", "192.168.1.7:8080", lease_id).get();
     if (resp1.is_ok() == false) {
         std::cout << "新增数据失败：" << resp1.error_message() << std::endl;
         return -1;
     }
-    auto resp2 = client.put("/service/friend", "172.30.235.58:9090").get();
+    auto resp2 = client.put("/service/friend", "192.168.1.7:9090").get();
     if (resp2.is_ok() == false) {
         std::cout << "新增数据失败：" << resp2.error_message() << std::endl;
         return -1;

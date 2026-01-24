@@ -18,7 +18,7 @@ class MQClient {
             const std::string host) {
             _loop = EV_DEFAULT;
             _handler = std::make_unique<AMQP::LibEvHandler>(_loop);
-            //amqp://root:123456@172.30.235.58:5672/
+            //amqp://root:123456@192.168.1.7:5672/
             std::string url = "amqp://" + user + ":" + passwd + "@" + host + "/";
             AMQP::Address address(url);
             _connection = std::make_unique<AMQP::TcpConnection>(_handler.get(), address);

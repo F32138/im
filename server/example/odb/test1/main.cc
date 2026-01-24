@@ -10,7 +10,7 @@
 int main() {
     std::shared_ptr<odb::core::database> db(
         new odb::mysql::database("root", "123456", 
-        "TestDB", "172.30.235.58", 0, 0, "utf8"));
+        "TestDB", "192.168.1.7", 0, 0, "utf8"));
     if (!db) { return -1; }
     ptime p = boost::posix_time::second_clock::local_time();
     Person zhang("小张", 18, p);

@@ -4,7 +4,7 @@
 #include "student-odb.hxx"
 #include <gflags/gflags.h>
 
-DEFINE_string(host, "172.30.235.58", "这是Mysql服务器地址");
+DEFINE_string(host, "192.168.1.7", "这是Mysql服务器地址");
 DEFINE_int32(port, 0, "这是Mysql服务器端口");
 DEFINE_string(db, "TestDB", "数据库默认库名称");
 DEFINE_string(user, "root", "这是Mysql用户名");

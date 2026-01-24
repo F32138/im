@@ -21,9 +21,9 @@ class NetClient : public QObject
 {
     Q_OBJECT
 private:
-    // 定义重要常量. ip 都暂时使用本地的环回 ip. 端口号约定成 8000 和 8001
-    const QString HTTP_URL = "http://172.23.193.160:8000";
-    const QString WEBSOCKET_URL = "ws://172.23.193.160:8001/ws";
+    // 定义重要常量. ip 都暂时使用本地的环回 ip. 端口号约定成 9000 和 9001
+    const QString HTTP_URL = "http://192.168.1.7:9000";
+    const QString WEBSOCKET_URL = "ws://192.168.1.7:9001/ws";
 
 public:
     NetClient(model::DataCenter* dataCenter);

@@ -25,7 +25,7 @@ void callback(const etcd::Response &resp) {
 
 int main(int argc, char *argv[])
 {
-    std::string etcd_host = "http://172.30.235.58:2379";
+    std::string etcd_host = "http://192.168.1.7:2379";
     //实例化客户端对象
     etcd::Client client(etcd_host);
     //获取指定的键值对信息

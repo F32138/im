@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
     options.max_retry = 3;//请求重试次数
     options.protocol = "baidu_std"; //序列化协议，默认使用baidu_std
     brpc::Channel channel;
-    int ret = channel.Init("172.30.235.58:8080", &options);
+    int ret = channel.Init("192.168.1.7:8080", &options);
     if (ret == -1) {
         std::cout << "初始化信道失败！\n";
         return -1;

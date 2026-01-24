@@ -19,6 +19,7 @@ services:
   mysql:
     image: mysql:8.0.44
     container_name: mysql-service
+    command: mysqld --default-authentication-plugin=mysql_native_password
     environment:
       MYSQL_ROOT_PASSWORD: Ff2291123610
     volumes:
@@ -26,6 +27,7 @@ services:
       # 2. 希望容器内程序运行所产生的数据文件能落在宿主机上
       - ./sql:/docker-entrypoint-initdb.d/:rw
       - ./middle/data/mysql:/var/lib/mysql:rw
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
     ports:
       - 3306:3306
     restart: always
@@ -40,7 +42,7 @@ services:
       - 6379:6379
     restart: always
   elasticsearch:
-    image: elasticsearch:7.17.21
+    build: ./elasticsearch
     container_name: elasticsearch-service
     environment:
       - "discovery.type=single-node"
@@ -58,10 +60,10 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: root
       RABBITMQ_DEFAULT_PASS: 123456
-    volumes:
+    # volumes:
       # 1. 希望容器内的程序能够访问宿主机上的文件
       # 2. 希望容器内程序运行所产生的数据文件能落在宿主机上
-      - ./middle/data/rabbitmq:/var/lib/rabbitmq:rw
+      # - ./middle/data/rabbitmq:/var/lib/rabbitmq:rw
     ports:
       - 5672:5672
     restart: always
@@ -83,7 +85,7 @@ services:
     restart: always
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379 -c "/im/bin/file_server -flagfile=/im/conf/file_server.conf"
+      /im/bin/entrypoint.sh -h etcd -p 2379 -c "/im/bin/file_server -flagfile=/im/conf/file_server.conf"
     depends_on:
       - etcd
   friend_server:
@@ -107,7 +109,7 @@ services:
       - elasticsearch
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379,3306,9200 -c "/im/bin/friend_server -flagfile=/im/conf/friend_server.conf"
+      /im/bin/entrypoint.sh -h etcd,mysql,elasticsearch -p 2379,3306,9200 -c "/im/bin/friend_server -flagfile=/im/conf/friend_server.conf"
   gateway_server:
     build: ./gateway
     #image: file-server:v1
@@ -129,7 +131,7 @@ services:
       - redis
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379,6379 -c "/im/bin/gateway_server -flagfile=/im/conf/gateway_server.conf"
+      /im/bin/entrypoint.sh -h etcd,redis -p 2379,6379 -c "/im/bin/gateway_server -flagfile=/im/conf/gateway_server.conf"
   message_server:
     build: ./message
     #image: file-server:v1
@@ -152,7 +154,7 @@ services:
       - rabbitmq
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379,3306,9200,5672 -c "/im/bin/message_server -flagfile=/im/conf/message_server.conf"
+      /im/bin/entrypoint.sh -h etcd,mysql,elasticsearch,rabbitmq -p 2379,3306,9200,5672 -c "/im/bin/message_server -flagfile=/im/conf/message_server.conf"
   speech_server:
     build: ./speech
     #image: file-server:v1
@@ -172,7 +174,7 @@ services:
       - etcd
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379 -c "/im/bin/speech_server -flagfile=/im/conf/speech_server.conf"
+      /im/bin/entrypoint.sh -h etcd -p 2379 -c "/im/bin/speech_server -flagfile=/im/conf/speech_server.conf"
   transmite_server:
     build: ./transmite
     #image: file-server:v1
@@ -194,7 +196,7 @@ services:
       - rabbitmq
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379,3306,5672 -c "/im/bin/transmite_server -flagfile=/im/conf/transmite_server.conf"
+      /im/bin/entrypoint.sh -h etcd,mysql,rabbitmq -p 2379,3306,5672 -c "/im/bin/transmite_server -flagfile=/im/conf/transmite_server.conf"
   user_server:
     build: ./user
     #image: file-server:v1
@@ -221,5 +223,5 @@ services:
       - elasticsearch
     entrypoint:
       # 跟dockerfile中的cmd比较类似，都是容器启动后的默认操作--替代dockerfile中的cmd
-      /im/bin/entrypoint.sh -h 172.30.235.58 -p 2379,3306,5672,9200 -c "/im/bin/user_server -flagfile=/im/conf/user_server.conf"
+      /im/bin/entrypoint.sh -h etcd,mysql,rabbitmq,elasticsearch -p 2379,3306,5672,9200 -c "/im/bin/user_server -flagfile=/im/conf/user_server.conf"
   

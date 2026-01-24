@@ -4,7 +4,7 @@
 
 DEFINE_string(user, "root", "rabbitmq访问用户名");
 DEFINE_string(pswd, "123456", "rabbitmq访问密码");
-DEFINE_string(host, "172.30.235.58:5672", "rabbitmq服务器地址信息 host:port");
+DEFINE_string(host, "192.168.1.7:5672", "rabbitmq服务器地址信息 host:port");
 
 
 DEFINE_bool(run_mode, false, "程序的运行模式，false-调试； true-发布；");

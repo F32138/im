@@ -5,7 +5,7 @@
 int main()
 {
     //1. 构造ES客户端
-    elasticlient::Client client({"http://172.30.235.58:9200/"});
+    elasticlient::Client client({"http://192.168.1.7:9200/"});
     //2. 发起搜索请求
     try {
         auto rsp = client.search("user", "_doc", "{\"query\": { \"match_all\":{} }}");
